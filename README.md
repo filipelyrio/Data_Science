@@ -1,44 +1,27 @@
-<p align="top">
-  <img src="banner.jpg">
-</p>                                          
+# Applied data science
 
+**Study / Research Exploration** · English revisions of four early analyses. Each notebook asks one question, defines an input schema and identifies a limitation. The [original work](https://github.com/filipelyrio/Data_Science/commit/1f31440ba72b6aca9485d789da57f3263f449f24) remains in Git history.
 
-### Olá, seja bem vindo!
-Profissional em transição de carreira. 
-Sou formado em Engenharia Elétrica (2006) com experiência na construção de subestações de energia. Atualmente, estou dedicado às habilidades nas áreas de Ciência de Dados, Inteligência Artificial, e Estatística além dos idiomas Francês e Inglês.
+| Notebook | Question | Input under data/ |
+| --- | --- | --- |
+| [Lisbon listings](notebooks/lisbon_airbnb_analysis.ipynb) | How sensitive are asking prices to extreme values? | lisbon_2021-07-10.csv and lisbon_2021-10-15.csv |
+| [Housing](notebooks/california_housing_regression.ipynb) | Does a random forest improve on a median baseline in held-out areas? | housing.csv |
+| [Card fraud](notebooks/credit_card_fraud_detection.ipynb) | How does class weighting affect precision and recall over time? | creditcard.csv |
+| [Ibovespa](notebooks/ibovespa_market_analysis.ipynb) | How variable are daily returns across weekdays? | ibovespa.csv |
 
-- 🔭 Estou iniciando meu portifólio com análise exploratória e alguns algorítmos de Machine Learning, mesclando estudo teórico e prática.
-- 🌱 Em breve pretendo desenvolver projetos mais aprofundados.
-- 🤝 Estou procurando colaborar em projetos de Data Science e Machine Learning nas mais diversas áreas.
-                                             
-![YOUR github stats](https://github-readme-stats.vercel.app/api?username=filipelyrio)
-                                             
-[<img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" />](https://www.linkedin.com/in/filipelyrio/) [<img src = "https://img.shields.io/badge/instagram-%23E4405F.svg?&style=for-the-badge&logo=instagram&logoColor=white">](https://www.instagram.com/filipelyrio/) [<img src = "https://img.shields.io/badge/facebook-%231877F2.svg?&style=for-the-badge&logo=facebook&logoColor=white">](https://www.facebook.com/filipelyrio)
+## Data provenance and limits
 
-## Projetos e estudos
+The Lisbon study combines the two [Inside Airbnb](https://insideairbnb.com/get-the-data/) snapshots as separate cohorts. Verify the archived releases and their terms before use. The housing exercise follows the [California housing CSV](https://www.kaggle.com/datasets/camnugent/california-housing-prices). The fraud exercise references the [ULB card transactions](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). The market exercise originally used Yahoo Finance adjusted closes for ^BVSP from February 2012 to February 2022.
 
+Historical access and redistribution rights have not been established for every source. These are code studies only. No source data, external downloads or historical scores are included. Only use verified open releases with matching schemas. The repository license covers code only.
 
+## Local use
 
-### California Housing Prices
-Predição de valores de casas na Califórnia (EUA).
+In a Python 3.12 environment, install the requirements and start Jupyter from the repository root. Open a notebook and run its cells in order. Without a local input the notebook reports which file is missing.
 
-[California_Housing_Prices.ipynb](/California_Housing_Prices.ipynb)
+```sh
+python -m pip install -r requirements.txt
+jupyter lab
+```
 
-
-### Detecção de Fraudes em Cartões de Crédito 
-Uso de Machine Learning para detecção de fraudes em transações com Cartões de Crédito.
-
-[Detecção_de_Fraudes_em_Cartões_de_Crédito.ipynb](/Detecção_de_Fraudes_em_Cartões_de_Crédito.ipynb)
-
-### Estudo IBOVESPA 
-Análise do comportamento do Índice Bovespa nos últimos 10 anos.
-
-[Projeto_IBOVESPA.ipynb](/Projeto_IBOVESPA.ipynb)
-
-### Análise de dados do Airbnb em Lisboa - Atualizado em 29/05/22
-Uma análise exploratória dos dados do Airbnb sobre a cidade de Lisboa (Portugal).
-
-[Airbnb_Lisboa.ipynb](/Airbnb_Lisboa_v2.ipynb)
-
-
-
+Outputs are intentionally cleared. The revised workflows have been checked on synthetic schema fixtures only. Results on verified source data remain **[TBD after running eval]**.
