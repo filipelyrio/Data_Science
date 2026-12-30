@@ -1,23 +1,29 @@
 # Applied data science
 
-**Study / Research Exploration** · Five studies by Filipe Lyrio, translated from Portuguese. Open a notebook to inspect the code, plots and interpretation together.
+**Study / Research Exploration** · Four studies by Filipe Lyrio, translated from Portuguese. Open a notebook to inspect the code, plots and interpretation together.
 
 ## California housing · How much does geography matter?
 
-[Read the complete regression study](notebooks/california_housing_regression.ipynb) · 80 original cells and an eight-cell geographic validation extension
+[Read the complete regression study](notebooks/california_housing_regression.ipynb) · 80 original cells and integrated geographic validation
 
-The historical workflow compares linear regression, nearest neighbours and random forests, then removes correlated features in three stages. A seeded rerun of the last configuration gave MAE of **$29,220** on a randomly split, filtered population. In the extension, a forest trained on numeric features achieved **$45,556** MAE on held-out geographic cells versus **$92,305** for the training median. The population and predictors also change. The difference between the two forests cannot be attributed solely to geography.
+The study compares linear regression, nearest neighbours and random forests, then removes correlated predictors in three stages. The final section asks what happens when the forest must predict values in areas absent from training.
+
+| Validation design | Test rows | Median baseline MAE (USD) | Forest MAE (USD) |
+| --- | ---: | ---: | ---: |
+| Random rows | 6,230 | 87,864 | 32,719 |
+| 11 held-out geographic cells | 6,230 | 92,305 | 45,556 |
+
+The forest’s mean absolute error rose **39.2%** on the geographic split. Both runs used the same numeric predictors, training-only imputation and untrimmed population. The test rows differ, so the size of the gap may vary with the selected areas.
 
 ## Other studies
 
 | Notebook | Question | Evidence |
 | --- | --- | --- |
-| [Lisbon · July 2021](notebooks/lisbon_airbnb_july.ipynb) | How do rates and listing counts vary across parishes? | All room types, two outlier filters and a geographic scatter plot |
-| [Lisbon · October 2021](notebooks/lisbon_airbnb_analysis.ipynb) | How does the distribution change after restricting the sample to entire homes? | Four sequential filters, parish rankings and price-weighted density |
+| [Lisbon · Airbnb listings](notebooks/lisbon_airbnb_analysis.ipynb) | How do nightly rates for entire homes vary across Lisbon’s civil parishes? | Four sequential filters, parish rankings and price-weighted density |
 | [Credit card fraud](notebooks/credit_card_fraud_detection.ipynb) | Which errors are hidden by rounded accuracy? | Three classifiers, over- and undersampling, grid search and four confusion matrices |
 | [Ibovespa](notebooks/ibovespa_market_analysis.ipynb) | Do weekday returns differ? | Ten years of prices, candlesticks, return distributions and pairwise tests |
 
-These four notebooks retain historical results. The English code paths were exercised on synthetic input schemas, without substituting those test outputs for the historical evidence. The [independent extensions](extensions/) retain the shorter sensitivity analyses separately.
+These three notebooks retain historical results. The English code paths were exercised on synthetic input schemas, without substituting those test outputs for the historical evidence.
 
 ## Reproduce the California study
 
@@ -34,7 +40,7 @@ Run all cells in order. The default plots render offline. For interactive map ti
 ## Sources and preservation
 
 - [California Housing Prices](https://www.kaggle.com/datasets/camnugent/california-housing-prices) · CC0. The 1990 census sample describes block groups.
-- [Inside Airbnb](https://insideairbnb.com/get-the-data/) · Lisbon summary listings dated 2021-07-10 and 2021-10-15. Local names are `lisbon_2021-07-10.csv` and `lisbon_2021-10-15.csv`.
+- [Inside Airbnb](https://insideairbnb.com/get-the-data/) · Lisbon summary listings dated 15 October 2021. The local filename is `lisbon_2021-10-15.csv`.
 - [ULB card transactions](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) · `creditcard.csv` with Time, Amount, V1–V28 and Class.
 - The original Ibovespa study used Yahoo Finance ^BVSP, 2012-02-17 through 2022-02-17 (exclusive). The local `ibovespa.csv` schema includes Date, Open, High, Low, Close, Adj Close and Volume.
 

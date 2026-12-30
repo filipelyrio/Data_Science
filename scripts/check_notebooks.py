@@ -7,9 +7,8 @@ import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = {
-    "california_housing_regression": (80, 18),
+    "california_housing_regression": (80, 19),
     "lisbon_airbnb_analysis": (70, 9),
-    "lisbon_airbnb_july": (55, 6),
     "credit_card_fraud_detection": (60, 6),
     "ibovespa_market_analysis": (57, 8),
 }
@@ -18,7 +17,14 @@ STUDIES = {
 def check(path: Path, original: int, minimum_images: int) -> None:
     book = nbformat.read(path, as_version=4)
     nbformat.validate(book)
-    assert [c.id for c in book.cells[:original]] == [f"source-{n:03}" for n in range(original)]
+    original_ids = [c.id for c in book.cells if c.id.startswith("source-")]
+    assert original_ids == [f"source-{n:03}" for n in range(original)]
+    if path.stem == "california_housing_regression":
+        assert book.cells[-1].source.startswith("## 8 | References")
+        assert sum(c.source.count("pd.read_csv(") for c in book.cells) == 1
+        assert any(c.source.startswith("## 6 | Does the model") for c in book.cells)
+        counts = [c.execution_count for c in book.cells if c.cell_type == "code"]
+        assert counts == list(range(1, len(counts) + 1))
     images = 0
     for cell in book.cells:
         assert cell.source.strip()
