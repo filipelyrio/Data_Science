@@ -25,6 +25,10 @@ The forest’s mean absolute error rose **39.2%** on the geographic split. Both 
 
 These three notebooks retain historical results. The English code paths were exercised on synthetic input schemas, without substituting those test outputs for the historical evidence.
 
+## CS & DSA foundations for ML
+
+[`notebooks/foundations/`](notebooks/foundations/) contains tested Python implementations and empirical Big-O scaling benchmarks for algorithms used directly in ML systems: binary search for confidence-threshold calibration, bounded min-heap Top-K retrieval (`heapq`), BFS connected components for duplicate-image leakage prevention, iterative DFS, and Dijkstra shortest-path routing.
+
 ## Reproduce the California study
 
 From the repository root, use a Python 3.12 virtual environment. The downloader checks the exact Kaggle CSV before saving it under the ignored data directory.
