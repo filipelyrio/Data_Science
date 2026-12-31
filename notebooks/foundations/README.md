@@ -6,6 +6,7 @@
 
 | File | Core Algorithms | ML / AI Application | Time Complexity | Space Complexity |
 | :--- | :--- | :--- | :---: | :---: |
+| [`01_cs_dsa_for_ml_walkthrough.ipynb`](01_cs_dsa_for_ml_walkthrough.ipynb) | Interactive explanatory walkthrough | Guided study notebook with runnable demos, complexity proofs, and interview self-check questions | — | — |
 | [`search_and_topk.py`](search_and_topk.py) | Binary search (`bisect`-style), bounded min-heap Top-K (`heapq`) | Threshold calibration lookup; streaming Top-K retrieval & NMS pre-filtering | `O(log n)` · `O(n log k)` | `O(1)` · `O(k)` |
 | [`graphs_for_ml.py`](graphs_for_ml.py) | BFS, iterative DFS, connected components, Dijkstra (`heapq`) | Perceptual-duplicate cluster grouping (leakage-free CV splits); weighted pipeline routing | `O(V + E)` · `O((V + E) log V)` | `O(V + E)` |
 | [`benchmarks.py`](benchmarks.py) | Empirical scaling harness (`perf_counter`) | Verifying asymptotic crossover between `O(n log k)` heap Top-K and `O(n log n)` full sort | — | — |
